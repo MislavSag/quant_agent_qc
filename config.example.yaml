@@ -1,0 +1,90 @@
+anthropic:
+  api_key: "your-anthropic-api-key-here"
+  model: "claude-sonnet-4-5-20250929"
+  max_tokens: 8000
+  temperature: 0.0
+
+quantconnect:
+  user_id: "your-quantconnect-user-id"
+  api_token: "your-quantconnect-api-token"
+  organization_id: "your-organization-id"
+
+  # MCP Server Configuration
+  # RECOMMENDED: Set use_mcp to false to use direct API (simpler, works immediately)
+  # If you have the official QC MCP server installed, you can enable this
+  use_mcp: false  # Set to true to use MCP server, false for direct API
+  mcp_server_url: "http://localhost:3000"  # Only used if use_mcp is true
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2026-01-01"
+  resolution: "minute"
+  initial_capital: 100000
+
+agent:
+  # Maximum total workflow time (seconds, 0 = unlimited)
+  # Recommended: 3600 (1 hour) for typical papers
+  max_workflow_time: 3600
+
+  # Maximum retries for API calls
+  max_retries: 3
+
+  # How often to save state checkpoints (seconds)
+  checkpoint_frequency: 60
+
+  # Maximum attempts to fix compilation errors
+  max_compilation_attempts: 5
+
+  # Maximum attempts to run backtest (including error fixes)
+  max_backtest_attempts: 3
+
+  # Maximum attempts to get trades in backtest
+  max_no_trade_retries: 2
+
+  # Number of strategy variants to generate (fewer = faster)
+  num_variants: 3
+
+  # Timeout for individual operations (seconds)
+  operation_timeout: 1800
+
+paths:
+  papers: "data/papers"
+  state: "data/state"
+  results: "data/results"
+  logs: "logs"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/agent.log"
+
+# Strategy generation preferences
+strategy_preferences:
+  # For equity strategies
+  equity:
+    default_universe: "QC500"  # or "SP500", "Russell2000", etc.
+    use_dynamic_universe: true
+    universe_size: 500
+
+  # General preferences
+  general:
+    prefer_etf_constituents: true
+    min_trades_required: 10
+
+# Paper analysis settings
+paper_analysis:
+  # Minimum confidence to proceed with implementation
+  testability_threshold: 0.7
+
+  # Strategy types we can implement
+  supported_strategy_types:
+    - "momentum"
+    - "value"
+    - "quality"
+    - "low_volatility"
+    - "mean_reversion"
+    - "statistical_arbitrage"
+    - "pairs_trading"
+    - "trend_following"
+    - "seasonality"
+    - "factor_investing"
